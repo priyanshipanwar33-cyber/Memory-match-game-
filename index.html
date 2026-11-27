@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Match Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <h1>Memory Match</h1>
+    <p class="tagline">Find all the matching pairs</p>
+
+    <div class="controls">
+      <label>Level
+        <select id="level">
+          <option value="easy">Easy (6 pairs)</option>
+          <option value="medium">Medium (8 pairs)</option>
+          <option value="hard">Hard (12 pairs)</option>
+        </select>
+      </label>
+      <label>Cards
+        <select id="theme">
+          <option value="code">Code</option>
+          <option value="symbols">Symbols</option>
+          <option value="emoji">Emoji</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button id="restart" class="btn">Restart</button>
+      <button id="sound" class="btn btn-soft" aria-label="Toggle sound">🔊</button>
+      <button id="mode" class="btn btn-soft" aria-label="Toggle dark mode">🌙</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Moves</span><strong id="moves">0</strong></div>
+      <div class="stat"><span class="stat-label">Time</span><strong id="time">0s</strong></div>
+      <div class="stat"><span class="stat-label">Best</span><strong id="best">-</strong></div>
+    </div>
+
+    <div id="board" class="board" aria-label="Game board"></div>
+  </main>
+
+  <!-- Win popup -->
+  <div id="win-box" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>🎉 You Won!</h2>
+      <div id="stars" class="stars" aria-label="Rating"></div>
+      <p id="win-text"></p>
+      <p id="new-best" class="badge hidden">🏆 New best score!</p>
+      <div class="modal-buttons">
+        <button id="play-again" class="btn">Play Again</button>
+        <button id="exit" class="btn btn-exit">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Goodbye popup -->
+  <div id="bye-box" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>👋 Thanks for Playing!</h2>
+      <p>You can now close this tab.</p>
+      <button id="back" class="btn">Back to Game</button>
+    </div>
+  </div>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
